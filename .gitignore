@@ -1,0 +1,22 @@
+# Geant4 source and installation directories
+geant4-v11.4.1/
+geant4-v11.4.1-build/
+geant4-v11.4.1-install/
+geant4-v11.4.1.tar.gz
+
+# Build directories
+build/
+**/build/
+
+# Compiled files
+*.o
+*.o.d
+*.so
+*.a
+
+# ROOT simulation output
+*.root
+
+# Temporary files
+*.log
+*.tmp
