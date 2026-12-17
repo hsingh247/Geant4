@@ -1,0 +1,35 @@
+# vis.mac
+# Detailed visualization settings, executed by init_vis.mac. Adjust these
+# freely while developing - none of this affects physics results, only
+# what you SEE in the viewer window.
+
+# Frame the view to fit the whole detected geometry on screen automatically
+/vis/viewer/set/autoRefresh false
+/vis/verbose errors
+
+# Draw the geometry tree (your world, columns, scintillators, tungsten cubes)
+/vis/drawVolume
+
+# Set the initial viewpoint - angled so you can see the column row in 3D
+# rather than straight down one axis
+/vis/viewer/set/viewpointThetaPhi 70 20
+
+# Draw a scale marker so you have a visual sense of size in the viewer
+/vis/scene/add/scale
+
+# Draw coordinate axes at the origin (red=x, green=y, blue=z by default)
+/vis/scene/add/axes 0 0 0 10 cm
+
+# Show every particle trajectory simulated, useful for visually confirming
+# muons are actually passing through your columns as expected
+/vis/scene/add/trajectories smooth
+/vis/modeling/trajectories/create/drawByCharge
+/vis/modeling/trajectories/drawByCharge-0/default/setDrawStepPts true
+
+# Accumulate trajectories from multiple events in the same view, instead
+# of clearing between events - handy for seeing the spread of muon paths
+/vis/scene/endOfEventAction accumulate
+
+# Re-enable auto refresh now that settings are configured
+/vis/viewer/set/autoRefresh true
+/vis/viewer/refresh

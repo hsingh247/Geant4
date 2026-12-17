@@ -1,0 +1,15 @@
+# init_vis.mac
+# This macro runs automatically when you launch the program in interactive
+# mode (no extra .mac argument on the command line). Its job is to set up
+# the visualization driver, then hand off to vis.mac for the actual
+# viewer/drawing settings.
+
+# Picks the visualization driver. OGL = OpenGL, the standard interactive
+# 3D viewer. Other options exist (e.g. for batch/headless rendering) but
+# OGL is the normal choice when running on your VM with a display.
+/vis/open OGL
+
+# Pulls in the detailed visualization settings - kept in a separate file
+# (vis.mac) so you can swap visualization styles without touching this
+# initialization logic.
+/control/execute vis.mac

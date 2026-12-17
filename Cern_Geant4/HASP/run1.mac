@@ -1,0 +1,23 @@
+# run1.mac
+# A simple batch macro that runs N events with no GUI - useful once you
+# trust your geometry and want to generate real statistics quickly.
+# Run it from the command line with: ./muonTower run1.mac
+
+# Optional: set how many worker threads to use in multithreaded mode.
+# Match this to your VM's available CPU cores for best performance.
+/run/numberOfThreads 4
+
+# Initializes the run manager - must be called before beamOn.
+/run/initialize
+
+# Sets verbosity levels (0 = quiet, higher = more printout per event/step).
+# Keep these low for large runs, or temporarily raise /tracking/verbose to 1
+# while debugging a single event's step-by-step behavior.
+/run/verbose 1
+/event/verbose 0
+/tracking/verbose 0
+
+# Actually runs the simulation for the given number of events.
+# Start small (100) to confirm everything works before scaling up to
+# the thousands/millions of events you'd want for real statistics.
+/run/beamOn 100

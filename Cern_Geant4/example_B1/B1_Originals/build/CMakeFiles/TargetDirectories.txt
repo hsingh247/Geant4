@@ -1,0 +1,3 @@
+/home/local1/Geant4/example_B1/B1_Originals/build/CMakeFiles/exampleB1.dir
+/home/local1/Geant4/example_B1/B1_Originals/build/CMakeFiles/edit_cache.dir
+/home/local1/Geant4/example_B1/B1_Originals/build/CMakeFiles/rebuild_cache.dir
